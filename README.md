@@ -65,8 +65,6 @@ GitHub Actions runs `npm ci`, `npm test` and `npm run build` on every push and p
 
 ## Docs
 
-The design notes are in Chinese:
-
 - [Design and technology choices](docs/DESIGN.md)
 - [Implementation plan](docs/PLAN.md)
 - [World / character asset interface and limits](docs/ASSETS.md)

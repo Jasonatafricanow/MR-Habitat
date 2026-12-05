@@ -65,7 +65,7 @@ npm run preview
 
 GitHub Actions 在 push / pull request 上执行 `npm ci`、`npm test` 和 `npm run build`，作为公开的持续验证入口。
 
-## 文档
+## 文档（英文）
 
 - [短设计与选型](docs/DESIGN.md)
 - [实现计划](docs/PLAN.md)
