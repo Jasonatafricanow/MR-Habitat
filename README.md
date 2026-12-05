@@ -3,6 +3,9 @@
 An extensible interactive visualization layer for Mind Runtime — turning agent state, cognition and activity into a persistent spatial presence.
 MR Habitat 是 OW 的空间化交互实验：把原本以状态面板、日志和文字展示的 Agent 运行状态，投影成一个可以被观察和轻度交互的持续空间。它不负责思考，也不负责聊天，只负责让 Agent“被看见”。
 
+<p align="center"><img src="docs/images/habitat-room.png" alt="MR Habitat: an isometric 3D room where the agent Mori moves between a desk, bookshelf and diary" width="860"></p>
+<p align="center"><sub>The local demo, driven by mock activity events (<code>npm run dev</code>). Drag to orbit, scroll to zoom, click objects to explore.</sub></p>
+
 MR Habitat is an experimental interactive visualization layer for Mind Runtime.
 
 It extends the original Observation Window concept from a diagnostic interface into a lightweight spatial environment where an agent can be observed through presence, movement, activities, speech bubbles, objects, and other visual projections.
