@@ -22,6 +22,8 @@ npm ci
 npm run dev       # http://127.0.0.1:5173，仅监听本机
 ```
 
+一页版架构地图（模块依赖、接口约定、已踩坑点）：[ARCHITECTURE.md](ARCHITECTURE.md)。
+
 ## 这是什么
 
 MR Habitat 是 Mind Runtime 的一个实验性交互可视化层，是 Observation Window（OW）的空间化尝试：把原本用状态面板、日志和文字展示的 Agent 运行状态，投影成一个可以被观察和轻度交互的持续空间。它不负责思考，也不负责聊天，只负责让 Agent“被看见”。

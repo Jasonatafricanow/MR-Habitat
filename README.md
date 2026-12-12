@@ -22,6 +22,8 @@ npm ci
 npm run dev       # http://127.0.0.1:5173, local only
 ```
 
+One-page architecture map (module dependencies, interface contracts, pitfalls already hit): [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## What it is
 
 MR Habitat is an experimental interactive visualization layer for Mind Runtime. It extends the original Observation Window from a diagnostic interface into a lightweight spatial environment where an agent can be observed through presence, movement, activities, speech bubbles, objects and other visual projections.
