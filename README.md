@@ -8,71 +8,62 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**A small 3D room where a long-running agent can be seen: its state shows up as presence, movement and activity instead of logs and dashboards.**
+**A warm 3D room where a long-running AI agent can be *seen* — turning invisible internal state into presence, movement, lighting, and speech bubbles instead of log walls and dashboards.**
 
-- **A projection, never an authority.** Habitat only renders state it is given; [Mind Runtime](https://github.com/Jasonatafricanow/Mind-Runtime) stays the source of cognition, and deleting a Habitat deletes nothing it represents.
-- **Event-driven, not chat.** External events (working, new idea, reading, resting) drive the character with time-limited states and speech bubbles; there is no chat box, no credentials and no write path into cognition.
-- **Built on standard parts.** React Three Fiber, Drei and three-pathfinding with an original low-poly character; world and character assets sit behind a replaceable interface.
+<p align="center">
+  <img src="docs/images/habitat-demo.gif" width="880" alt="MR Habitat live 3D demo: Mori in a wooden room with desk card, semantic event speech bubble, afternoon-to-night lighting, and smooth camera orbit">
+</p>
+<p align="center"><sub>Live local capture (<code>npm run dev</code>): warm afternoon scene, clickable desk card, external semantic event speech bubble, cozy evening lamp mode, and 3D camera orbit — running on mock events.</sub></p>
 
-<p align="center"><img src="docs/images/habitat-room.png" alt="MR Habitat: an isometric 3D room where the agent Mori moves between a desk, bookshelf and diary" width="860"></p>
-<p align="center"><sub>The local demo, driven by mock activity events (<code>npm run dev</code>). Drag to orbit, scroll to zoom, click objects to explore.</sub></p>
+---
+
+## Why MR Habitat
+
+> *What should a long-running agent feel like when its internal state is no longer buried in text logs and status panels, but projected into a calm, observable space?*
+
+| Pain Point in Agent Observability | What MR Habitat Does Differently |
+| :--- | :--- |
+| **JSON logs & tables kill any sense of presence** | **Spatial projection.** Mori walks, pauses by the window, works at the desk, reads, and rests on the sofa inside an interactive isometric wooden room. |
+| **Visual layers accidentally become a second brain** | **Pure read-only projection, zero authority.** [Mind Runtime](https://github.com/Jasonatafricanow/Mind-Runtime) owns cognition; Habitat holds no chat box, no credentials, and no write path — deleting a Habitat deletes nothing it represents. |
+| **UI freezes or drifts from real event lifecycles** | **TTL-driven semantic events.** External events (`working`, `new idea`, `reading`, `resting`) last 35s (8.5s bubble) and expire in real time even while visual motion is paused or the tab is hidden. |
+| **Locked to custom engines or brittle game forks** | **Standard web stack & replaceable assets.** Built cleanly on React 19, Three.js / R3F / Drei, and `three-pathfinding` with world & character assets decoupled behind a narrow adapter interface. |
+
+---
+
+## 30-Second Quickstart
 
 ```bash
 npm ci
-npm run dev       # http://127.0.0.1:5173, local only
+npm run dev       # http://127.0.0.1:5173 (local only, zero API keys)
 ```
 
-One-page architecture map (module dependencies, interface contracts, pitfalls already hit): [ARCHITECTURE.md](ARCHITECTURE.md).
+Try it right away:
+- **Drag** to orbit, **scroll** to zoom, toggle **Afternoon / Night** lighting, or pause ambient motion.
+- Click the **desk**, **bookshelf**, or **diary** for read-only sample cards (`Esc` closes).
+- Click **`···`** (bottom right) to trigger mock external semantic events (`working` / `new idea` / `reading` / `resting`).
+- Click **"Room"** (top left) to swap between two color palettes, demo looks, and reduced-motion settings.
 
-## What it is
+---
 
-MR Habitat is an experimental interactive visualization layer for Mind Runtime. It extends the original Observation Window from a diagnostic interface into a lightweight spatial environment where an agent can be observed through presence, movement, activities, speech bubbles, objects and other visual projections.
-
-Habitat is not meant to become another cognition system, memory system or primary chat interface. Existing interfaces such as Telegram or other agent clients remain the primary interaction surfaces.
-
-It focuses on one question:
-
-> What should a long-running agent feel like when its internal state is no longer represented only by text and dashboards, but by a persistent, observable environment?
-
-The first milestone is not to build a virtual world. It is to find out whether spatial presence is a useful extension of the MR Observation Window. The design stays lightweight before feature-rich, world- and character-agnostic, read-oriented before write-oriented, compatible with externally authored assets, and loosely coupled to Mind Runtime through a narrow adapter boundary.
-
-## What the first version does
-
-- Watch Mori in a warm wooden 3D room: walking, pausing at the window, working at the desk, reading and resting on the sofa.
-- Orbit, zoom and reset the camera; switch between afternoon and night; pause visual activity.
-- Click the bookshelf, desk or diary for read-only sample information; Escape closes it.
-- The `···` button (bottom right) opens an external-event demo: working / new idea / reading / resting. A state lasts 35 seconds and its speech bubble disappears after 8.5 seconds. On first load a working event plays after 12 seconds; manual actions take priority.
-- The "Room" button (top left) switches between two color schemes and demo character looks, shows markers, and reduces looping motion.
-- With no events, a low-intensity visual routine runs in 28-second segments. When the page is hidden, visual activity pauses while external events still expire in real time.
-
-Pausing freezes only the character and the local routine clock. External event TTLs keep running, and the newest still-valid state is applied on resume. Camera controls are not paused.
-
-## Scope and stack
-
-React 19 · TypeScript · Vite · Three.js · React Three Fiber · Drei · three-pathfinding · Three AnimationMixer. No game project was forked, and there is no custom renderer or pathfinding engine.
-
-Habitat keeps its own character position and animation state, camera and temporary UI. The bookshelf and similar panels show a fixed sample snapshot, not real MR content, and the ambient routine is visual rhythm, not cognitive evidence.
-
-Only one room layout ships; the two color schemes are not two houses. The asset replacement interface is split out, but generic GLB import, automatic skeleton retargeting, a world editor and multiplayer are not implemented. The character is an original low-poly puppet prototype with stylized motion. Real MR integration, real phone performance and long-running stability still need validation.
-
-## Verify
+## Verification & Honest Scope
 
 ```bash
-npm test
-npm run build
+npm test          # motion, navigation & semantic TTL unit tests
+npm run build     # production Vite bundle check
 npm run preview
 ```
 
-GitHub Actions runs `npm ci`, `npm test` and `npm run build` on every push and pull request.
+**Explicit prototype boundaries**:
+- Ships one room layout (two color schemes), an original low-poly puppet prototype, fixed sample cards, and mock activity events (`ambient` motion is visual rhythm, not cognitive evidence).
+- Not yet implemented: generic GLB import, automatic skeleton retargeting, world editor, multiplayer, live Mind Runtime wiring, or long-run mobile thermal benchmarks.
 
-## Docs
+---
 
-- [Design and technology choices](docs/DESIGN.md)
-- [Implementation plan](docs/PLAN.md)
-- [World / character asset interface and limits](docs/ASSETS.md)
-- [Verification record](docs/VERIFICATION.md)
-- [Product experiment notes](docs/product-experiment.md)
+## Documentation
 
-## License
+- [ARCHITECTURE.md](ARCHITECTURE.md) — One-page module map, adapter boundaries, and known pitfalls
+- [docs/DESIGN.md](docs/DESIGN.md) — Design philosophy and technology choices
+- [docs/ASSETS.md](docs/ASSETS.md) — World / character asset replacement interface and limits
+- [docs/PLAN.md](docs/PLAN.md) · [docs/VERIFICATION.md](docs/VERIFICATION.md) · [docs/product-experiment.md](docs/product-experiment.md)
 
-MIT — see [LICENSE](LICENSE).
+React 19 · TypeScript · Vite · Three.js · React Three Fiber · Drei · `three-pathfinding` · MIT License ([LICENSE](LICENSE))

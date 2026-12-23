@@ -8,73 +8,64 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**一个让长期运行的 Agent “被看见”的 3D 小屋：它的状态不再只是日志和面板，而是呈现为在场、走动和活动。**
+**一个让长期运行的 AI Agent “被看见”的暖木色 3D 小屋：把看不见的运行状态投影为在场、走动、灯光与气泡，而不是冰冷的日志墙和监控面板。**
 
-- **只做投影，不做权威。** Habitat 只渲染外部给它的状态；认知的来源始终是 [Mind Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)，删掉一个 Habitat 不会删掉它所呈现的任何东西。
-- **事件驱动，不是聊天。** 外部事件（工作、新想法、阅读、休息）以有时效的状态和气泡驱动角色；没有聊天框、没有凭据，也没有写入认知的通道。
-- **用标准组件搭建。** React Three Fiber、Drei 和 three-pathfinding，配原创低多边形角色；世界和角色资产走可替换的接口。
+<p align="center">
+  <img src="docs/images/habitat-demo.gif" width="880" alt="MR Habitat 实机演示：午后暖木小屋、点击桌上的事卡片、外部事件语义气泡、夜晚灯火模式与 3D 环绕镜头">
+</p>
+<p align="center"><sub>本地实机录屏（<code>npm run dev</code>）：午后日光、点击“桌上的事”只读卡片、触发外部模拟事件气泡、切换“灯火可亲”夜灯模式与平滑环绕视角（模拟事件驱动）。</sub></p>
 
-<p align="center"><img src="docs/images/habitat-room.png" alt="MR Habitat: an isometric 3D room where the agent Mori moves between a desk, bookshelf and diary" width="860"></p>
-<p align="center"><sub>本地演示，由模拟活动事件驱动（<code>npm run dev</code>）。拖动环绕、滚轮缩放、点击物件查看。</sub></p>
+---
+
+## 为什么做 MR Habitat
+
+> *当长期运行的 Agent 的内部状态不再只用文字日志和状态面板呈现，而是一个安静、持续、可观察的小空间时，它应该给人什么样的感觉？*
+
+| 传统 Agent 可观测性的痛点 | MR Habitat 的设计解法 |
+| :--- | :--- |
+| **满屏 JSON 日志与表格毫无“在场感”** | **空间化状态投影**：在等距 3D 暖木小屋里观察 Mori 走动、窗边停留、桌前工作、沙发阅读与休息。 |
+| **前端可视化层悄悄变成第二套大脑** | **纯只读投影，零认知权威**：认知始终归 [Mind Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)；小屋无聊天框、无凭据、无写入通道，删掉小屋不会删掉任何真实记忆。 |
+| **视觉暂停或切标签导致事件状态错乱** | **实时 TTL 语义事件**：外部事件（工作 / 新想法 / 阅读 / 休息）持续 35 秒、气泡持续 8.5 秒；即使暂停视觉动作或隐藏标签页，事件 TTL 仍按真实时间过期。 |
+| **魔改游戏引擎导致沉重且难维护** | **标准 Web 栈 + 可替换资产接口**：基于 React 19、Three.js / R3F / Drei 与 `three-pathfinding`，世界与角色资产均通过独立接口解耦。 |
+
+---
+
+## 30 秒快速体验
 
 ```bash
 npm ci
-npm run dev       # http://127.0.0.1:5173，仅监听本机
+npm run dev       # http://127.0.0.1:5173（仅监听本机，零 API Key）
 ```
 
-一页版架构地图（模块依赖、接口约定、已踩坑点）：[ARCHITECTURE.md](ARCHITECTURE.md)。
+打开浏览器即可交互：
+- **拖动**环绕镜头、**滚轮**缩放、切换**午后 / 夜晚**灯光、或暂停角色日常动作。
+- 点击**桌面**、**书架**、**日记**查看只读示例卡片（`Esc` 关闭）。
+- 点击右下角 **`···`** 打开外部事件面板，触发工作 / 新想法 / 阅读 / 休息语义气泡。
+- 点击左上角**“纸木小屋”**切换两套配色方案、角色外观与减少循环动作模式。
 
-## 这是什么
+---
 
-MR Habitat 是 Mind Runtime 的一个实验性交互可视化层，是 Observation Window（OW）的空间化尝试：把原本用状态面板、日志和文字展示的 Agent 运行状态，投影成一个可以被观察和轻度交互的持续空间。它不负责思考，也不负责聊天，只负责让 Agent“被看见”。
+## 验证与坦诚边界
 
-Habitat 不打算成为另一个认知系统、记忆系统或主要的聊天界面。Telegram 等现有 Agent 客户端仍是主要的交互入口。
-
-它关注一个问题：
-
-> 当长期运行的 Agent 的内部状态不再只用文字和面板表示，而是一个持续、可观察的环境时，它应该给人什么样的感觉？
-
-第一个里程碑不是做一个虚拟世界，而是验证“空间在场感”是否是 MR Observation Window 有用的延伸。设计上先轻量再丰富，不绑定特定世界和角色，先读后写，兼容外部制作的资产，并通过很窄的适配层与 Mind Runtime 松耦合。
-
-## 第一版可以做什么
-
-- 在暖木色的 3D 小屋里观察 Mori：走动、窗边停留、桌前工作、沙发阅读与休息。
-- 拖动环绕、滚轮缩放、重置镜头；切换午后与夜晚、暂停视觉活动。
-- 点击书架、桌面、日记查看只读示例信息；Escape 关闭。
-- 右下角 `···` 打开外部事件演示：工作 / 新想法 / 阅读 / 休息。状态持续 35 秒，speech bubble 8.5 秒后消失。首次进入 12 秒后自动演示一次工作事件，手动操作优先。
-- 左上角“小屋”按钮切换两套配色与演示角色外观、显示标记、减少循环动作。
-- 无事件时以 28 秒为一段进行低强度的视觉日常。页面隐藏后暂停视觉活动，外部事件仍按真实时间过期。
-
-暂停只冻结角色与本地日常时钟。外部事件 TTL 继续走，恢复后消费仍有效的最新状态。暂停不冻结相机操作。
-
-## 范围与技术栈
-
-React 19 + TypeScript + Vite；Three.js / React Three Fiber / Drei；three-pathfinding；Three AnimationMixer。没有 fork 游戏项目，没有自制 renderer 或 pathfinding engine。
-
-Habitat 自己维护角色的空间与动画状态、镜头、临时 UI。没有聊天框、MR 凭据、生产连接、记忆存储或 cognition 写入接口。Ambient 是视觉节奏，不是认知证据。书架等信息是固定的示例快照，不是实际 MR 内容。
-
-当前只交付一套房型；两套配色不代表两种房屋。资产替换接口已拆开，但通用 GLB 文件导入、自动骨骼重定向、世界编辑器、多人系统都未实现。当前 character 是原创的低多边形木偶原型，动作仍是风格化表现。真实 MR 集成、真实手机性能与长期运行稳定性需要后续验证。
-
-## 验证
-
-需要 Node.js 22.12+。
+需要 Node.js 22.12+：
 
 ```bash
-npm test
-npm run build
+npm test          # 运动、寻路与语义事件 TTL 单测
+npm run build     # 生产构建检查
 npm run preview
 ```
 
-GitHub Actions 在 push / pull request 上执行 `npm ci`、`npm test` 和 `npm run build`，作为公开的持续验证入口。
+**当前原型边界**：
+- 当前仅交付一套房型（两套配色方案）、原创低多边形木偶原型与固定示例卡片（无事件时的 28 秒日常节律仅为视觉表现，不是认知证据）。
+- 尚未实现：通用 GLB 导入、自动骨骼重定向、世界编辑器、多人系统、真实 Mind Runtime 生产直连与真机长跑性能验证。
 
-## 文档（英文）
+---
 
-- [短设计与选型](docs/DESIGN.md)
-- [实现计划](docs/PLAN.md)
-- [世界 / 角色消费接口及限制](docs/ASSETS.md)
-- [验证记录](docs/VERIFICATION.md)
-- [产品实验记录](docs/product-experiment.md)
+## 延伸文档（英文）
 
-## 许可
+- [ARCHITECTURE.md](ARCHITECTURE.md) — 一页版模块地图、适配层边界与已踩坑点
+- [docs/DESIGN.md](docs/DESIGN.md) — 设计理念与技术选型
+- [docs/ASSETS.md](docs/ASSETS.md) — 世界 / 角色资产替换接口与限制
+- [docs/PLAN.md](docs/PLAN.md) · [docs/VERIFICATION.md](docs/VERIFICATION.md) · [docs/product-experiment.md](docs/product-experiment.md)
 
-MIT，见 [LICENSE](LICENSE)。
+React 19 · TypeScript · Vite · Three.js · React Three Fiber · Drei · `three-pathfinding` · MIT 许可（[LICENSE](LICENSE)）
