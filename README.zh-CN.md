@@ -6,7 +6,7 @@
 ![Node.js](https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=node.js&logoColor=white)
 ![Status](https://img.shields.io/badge/status-prototype%2C%20mock%20data-orange)
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) | [简体中文](README.zh-CN.md) · [llms.txt](llms.txt)
 
 **一个让长期运行的 AI Agent “被看见”的暖木色 3D 小屋：把看不见的运行状态投影为在场、走动、灯光与气泡，而不是冰冷的日志墙和监控面板。**
 

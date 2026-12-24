@@ -1,0 +1,58 @@
+# MR-Habitat
+
+> Bounded 3D spatial agent-presence prototype (React 19, TypeScript, Three.js / React Three Fiber, `three-pathfinding`) projecting TTL-bounded semantic activity events into an original procedural room — strictly read-only projection with zero cognitive authority.
+
+MR-Habitat sits at **L3 (Control Plane)** in the `Jasonatafricanow` 5-layer personal AI stack as a spatial observation surface paired conceptually with [`Mind-Runtime`](https://github.com/Jasonatafricanow/Mind-Runtime). It runs 100% standalone on Node.js >= 22.12 with local mock events and zero API keys, backend URLs, or sibling checkout requirements.
+
+**Non-Goals**: Strictly **projection-only** (never owns cognition, memory, credentials, chat boxes, or any write path back to `Mind-Runtime` — deleting a Habitat deletes nothing it represents); does not yet ship live `Mind-Runtime` network wiring, generic GLB upload/file-picking, automatic skeleton retargeting/IK, physics engines, world editors, multiplayer, or marketplace 3D assets.
+
+## Core Invariants & Surfaces
+
+- **Zero-UI-import `src/runtime/` core**: `semantic.ts`, `navigation.ts`, and `motion.ts` hold all testable state, pathfinding, docking, and expiry logic and MUST NOT import from `scene/`, `ui/`, `assets/`, `worlds/`, React, or Three/R3F.
+- **Fail-closed `PresenceEvent` boundary**: `acceptEvent` (`src/runtime/semantic.ts`) is the sole external event gate (`{ id, agentId, activity, observedAt, expiresAt, speech? <= 180 chars }`); malformed, foreign-agent, future-dated, or expired events return `null`. Raw coordinates and animation IDs never cross the boundary.
+- **Real-time TTL vs visual pause**: External semantic events (`working`, `reading`, `resting`, `sleeping`, `thinking`, `idle`) run on a 35s TTL (8.5s speech bubble) and expire in real time even when visual motion is paused or the browser tab is hidden; the fallback 28s `ambient` routine is explicitly decorative visual pacing, never cognitive evidence.
+- **Narrow replaceable asset seam (`src/assets/packages.ts`)**: Decouples room geometry/anchors (`WorldPackage` in meters, Y-up, floor at `0`; shipped in `src/worlds/studio.ts`) and puppet visuals/clips (`CharacterPackage`, feet at `Y=0`, facing `+Z`, 7 clip slots falling back to `idle`). All shipped meshes, furniture, and animations are 100% original procedural assets.
+- **Rendering & UI discipline**: Per-frame 3D transforms stay outside React state renders; 3 read-only sample object cards (`desk`, `books`, `journal`) trap/restore keyboard focus and close on `Esc`.
+
+## Reading Guide (Start Here by Question)
+
+**Authority Order**: `src/` TypeScript code -> `vitest` tests & `package.json` / `.github/workflows/ci.yml` -> `ARCHITECTURE.md` & `AGENTS.md` -> `docs/DESIGN.md` & `docs/ASSETS.md` -> `docs/PLAN.md` / `docs/PROGRESS.md`.
+
+- Want the module dependency graph, `PresenceEvent` schema, and past fixes? -> Read [ARCHITECTURE.md](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/ARCHITECTURE.md).
+- Want strict layer rules, stopping invariants, and CI checks? -> Read [AGENTS.md](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/AGENTS.md).
+- Want the presence-surface design philosophy and Three.js / R3F / `three-pathfinding` choices? -> Read [docs/DESIGN.md](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/docs/DESIGN.md).
+- Want to understand the `WorldPackage` / `CharacterPackage` seam and its v0.1 limits? -> Read [docs/ASSETS.md](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/docs/ASSETS.md) and [src/assets/packages.ts](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/src/assets/packages.ts).
+- Want the core event gate, pathfinding, and motion tests? -> Read [src/runtime/semantic.ts](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/src/runtime/semantic.ts), [src/runtime/navigation.ts](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/src/runtime/navigation.ts), and [src/runtime/motion.ts](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/src/runtime/motion.ts).
+
+**Do-Not-Confuse / Traps**:
+- **Projection-only prototype on mock data**: Do not present MR-Habitat as a live `Mind-Runtime` deployment, a bidirectional control UI, or a standardized third-party GLB package loader.
+- **Ambient != evidence**: When no active `PresenceEvent` exists, Mori's 28s room loop is visual rhythm only, never a claim about real agent state.
+- **Visible bundle warning**: The `~1.11 MB` minified (`~309 KB` gzip) Three.js Vite chunk warning is kept visible intentionally; never suppress chunk-size or strict TypeScript warnings.
+
+## Quickstart & Verification
+
+```bash
+npm ci
+npm run dev                  # Local dev server at http://127.0.0.1:5173 (zero API keys)
+
+# Exact CI verification gates
+npx prettier --check src
+npm test                     # vitest run (semantic TTL, navigation clearances, motion, rig)
+npm run build                # tsc -b && vite build
+```
+
+## Documentation
+
+- [README (English)](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/README.md): Visual overview, prototype scope, and 30-second quickstart.
+- [One-Page Architecture Map](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/ARCHITECTURE.md): Module graph, `PresenceEvent` & asset contracts, and caught pitfalls.
+- [Agent Rules (AGENTS.md)](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/AGENTS.md): `src/runtime/` isolation, projection-only law, and verification gates.
+- [Design Notes](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/docs/DESIGN.md): Visual slice, technical stack rationale, and acceptance boundaries.
+- [Asset Boundary Contract](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/docs/ASSETS.md): `WorldPackage` / `CharacterPackage` conventions, asset provenance, and explicit v0.1 limits.
+- [CI Workflow](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/.github/workflows/ci.yml): Node 22 Prettier, Vitest, and Vite build verification.
+
+## Optional
+
+- [README (简体中文)](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/README.zh-CN.md): Chinese overview and interaction guide.
+- [Verification Notes](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/docs/VERIFICATION.md) & [Progress Ledger](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/docs/PROGRESS.md): Independent browser review findings and fix log.
+- [Plan](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/docs/PLAN.md) & [Product Experiment](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/docs/product-experiment.md): Scope notes and product hypothesis.
+- [Portfolio Master Guide (Jasonatafricanow)](https://github.com/Jasonatafricanow/Jasonatafricanow/blob/main/llms.txt): Cross-repository L0–L4 stack map and authority invariants.

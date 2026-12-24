@@ -6,7 +6,7 @@
 ![Node.js](https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=node.js&logoColor=white)
 ![Status](https://img.shields.io/badge/status-prototype%2C%20mock%20data-orange)
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) | [简体中文](README.zh-CN.md) · [llms.txt](llms.txt)
 
 **A warm 3D room where a long-running AI agent can be *seen* — turning invisible internal state into presence, movement, lighting, and speech bubbles instead of log walls and dashboards.**
 
